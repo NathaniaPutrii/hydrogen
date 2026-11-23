@@ -1,0 +1,30 @@
+{
+  "tests": [
+    {
+      "name": "named counter",
+      "template": "{% decrement foo %}{{ foo }} {% decrement foo %}{{ foo }}",
+      "result": "-1-1 -2-2",
+      "tags": [
+        "decrement tag"
+      ]
+    },
+    {
+      "name": "increment and decrement named counter",
+      "template": "{% decrement foo %} {% decrement foo %} {% increment foo %}",
+      "result": "-1 -2 -2",
+      "tags": [
+        "decrement tag",
+        "increment tag"
+      ]
+    },
+    {
+      "name": "whitespace in a block",
+      "template": "{% if true %} {% decrement a %} {% endif %}",
+      "result": " -1 ",
+      "tags": [
+        "decrement tag",
+        "if tag"
+      ]
+    }
+  ]
+}
